@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News — Auset Records</title>
+<meta name="description" content="Isis Salam Newswire — tour dates, releases and press from Auset Records, Berlin.">
+<link rel="alternate" type="application/rss+xml" title="Auset Records — Newswire" href="feed.xml">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700;6..96,800&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---- newswire content block: its own type system, distinct from the rest of the site ---- */
+  #newswire{
+    --nw-bg:#FFFFFF;
+    --nw-panel:#FBF9FF;
+    --nw-ink:#08080C;
+    --nw-body:#2A2A38;
+    --nw-muted:#77778C;
+    --nw-rule:#E9E6F0;
+    --nw-mag:#FF1F7D;
+    --nw-magink:#D6005E;
+    --nw-blue:#1F4BFF;
+    background:var(--nw-bg);color:var(--nw-body);
+    font-family:"Archivo",-apple-system,BlinkMacSystemFont,sans-serif;
+    font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-color-scheme: dark){
+    #newswire{
+      --nw-bg:#08080C; --nw-panel:#12121C; --nw-ink:#FFFFFF; --nw-body:#CFCEDD;
+      --nw-muted:#8E8DA6; --nw-rule:#242437; --nw-mag:#FF3D91; --nw-magink:#FF5FA3; --nw-blue:#7C97FF;
+    }
+  }
+  #newswire *{box-sizing:border-box;}
+  #newswire .wrap{max-width:780px;margin:0 auto;padding:0 22px 110px;}
+
+  #newswire header.mast{padding:44px 0 0;}
+  #newswire .kicker{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--nw-mag);margin:0 0 14px;
+  }
+  #newswire h1.word{
+    font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:800;
+    font-size:clamp(46px,11vw,96px);line-height:.86;letter-spacing:-.015em;
+    color:var(--nw-ink);margin:0;text-transform:uppercase;
+  }
+  #newswire h1.word em{
+    display:block;font-style:normal;color:var(--nw-mag);
+    font-size:.30em;letter-spacing:.06em;margin-top:14px;
+  }
+  #newswire .rulebar{height:7px;background:var(--nw-mag);margin:26px 0 0;}
+  #newswire .meta{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--nw-muted);
+    padding:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;
+  }
+
+  #newswire .next{
+    margin-top:26px;background:var(--nw-mag);color:#fff;padding:20px 22px;
+  }
+  #newswire .next-k{
+    font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;
+    letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin:0 0 8px;
+  }
+  #newswire .next h2{
+    font-family:"Bodoni Moda",Georgia,serif;font-weight:700;
+    font-size:clamp(21px,4vw,30px);line-height:1.08;margin:0 0 8px;color:#fff;
+  }
+  #newswire .next p{margin:0;font-size:15px;opacity:.93;}
+
+  #newswire article{padding:44px 0 30px;border-bottom:1px solid var(--nw-rule);scroll-margin-top:80px;}
+  #newswire .datestack{
+    text-align:right;font-family:"IBM Plex Mono",monospace;
+    line-height:1;margin-bottom:14px;
+  }
+  #newswire .datestack b{
+    display:block;font-size:30px;font-weight:600;color:var(--nw-mag);letter-spacing:-.02em;
+  }
+  #newswire .datestack span{
+    display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--nw-muted);margin-top:5px;
+  }
+  #newswire h3.post{
+    font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:700;
+    font-size:clamp(27px,5.4vw,42px);line-height:1.02;letter-spacing:-.012em;
+    color:var(--nw-ink);margin:0 0 16px;text-wrap:balance;
+    text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;
+    text-decoration-color:var(--nw-mag);
+  }
+  #newswire article p{margin:0 0 13px;max-width:64ch;}
+  #newswire strong{color:var(--nw-ink);font-weight:600;}
+  #newswire a{color:var(--nw-blue);text-decoration:underline;text-underline-offset:2px;}
+  #newswire a:focus-visible{outline:2px solid var(--nw-blue);outline-offset:2px;}
+  #newswire .pull{
+    font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(19px,3.4vw,25px);
+    line-height:1.24;color:var(--nw-magink);margin:18px 0;max-width:26ch;font-weight:600;
+  }
+  #newswire .tags{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.05em;
+    color:var(--nw-muted);margin-top:18px;
+  }
+  #newswire .tags b{color:var(--nw-mag);font-weight:500;padding:0 5px;}
+  #newswire .now{
+    display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;
+    font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    background:var(--nw-mag);color:#fff;padding:4px 9px;margin-bottom:12px;
+  }
+  #newswire .nw-foot{
+    margin-top:30px;border-top:7px solid var(--nw-mag);padding-top:20px;
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--nw-muted);
+    display:flex;flex-wrap:wrap;gap:8px 22px;
+  }
+  #newswire .nw-foot a{color:var(--nw-mag);text-decoration:none;}
+  #newswire .rss-link{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--nw-muted);text-decoration:none;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  #newswire .rss-link:hover{color:var(--nw-mag);}
+  @media (prefers-reduced-motion:reduce){#newswire *{transition:none!important;}}
+</style>
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="index.html" class="site-nav-logo">AUSET <span>RECORDS</span></a>
+    <ul class="site-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="artists.html">Artists</a></li>
+      <li><a href="music.html">Music</a></li>
+      <li><a href="press.html">Press</a></li>
+      <li><a href="news.html" class="active">News</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div id="newswire">
+  <div class="wrap">
+
+    <header class="mast">
+      <p class="kicker">Newswire · Berlin · Auset Records</p>
+      <h1 class="word">Isis Salam<em>of Thünderheist</em></h1>
+      <div class="rulebar"></div>
+      <p class="meta"><span>House</span><span>Club</span><span>UKG</span><span>Speed Garage</span><span>Vocals live over her own mix</span></p>
+      <p class="meta"><a class="rss-link" href="feed.xml">RSS feed →</a></p>
+
+      <div class="next">
+        <p class="next-k">Next show</p>
+        <h2>Lee's Palace, Toronto — Thu 18 Sept 2026</h2>
+        <p>With Korea Town Acid and Kiki Le Freak. Presented by Modo Live. Tickets via TicketWeb.</p>
+      </div>
+    </header>
+
+    <article id="jerk-it-remix-contest">
+      <div class="datestack"><b>31</b><span>Aug 26</span></div>
+      <span class="now">Open now</span>
+      <h3 class="post">Jerk It remix contest closes 10 September</h3>
+      <p>The <strong>Jerk It</strong> acapella is a free download and the door shuts at <strong>11:59pm ET on 10 September</strong>. Winner announced the 17th, the night before Lee's Palace.</p>
+      <p>House, club, UKG, jungle, whatever you actually make. Not looking for a genre. Looking for one that moves a room. Judged personally.</p>
+      <p><a href="https://bit.ly/Jerkitremix">bit.ly/Jerkitremix</a></p>
+      <p class="tags">remix contest<b>/</b>thunderheist<b>/</b>free download<b>/</b>open</p>
+    </article>
+
+    <article id="lees-palace-toronto">
+      <div class="datestack"><b>18</b><span>Sept 26</span></div>
+      <span class="now">On sale</span>
+      <h3 class="post">Homecoming: Lee's Palace, Toronto</h3>
+      <p>First solo headline show in Toronto in a long time, in the city she was raised in. Support from <strong>Korea Town Acid</strong> and <strong>Kiki Le Freak</strong>.</p>
+      <p>Ninety minutes. Deep and bass-led, building through club into garage, with live topline vocal and MC over the top throughout.</p>
+      <p class="pull">Not a DJ set with a guest vocalist. One person doing both.</p>
+      <p class="tags">live<b>/</b>toronto<b>/</b>lees palace<b>/</b>modo live<b>/</b>homecoming</p>
+    </article>
+
+    <article id="soft-weapons-ep">
+      <div class="datestack"><b>—</b><span>Autumn 26</span></div>
+      <h3 class="post">SOFT WEAPONS EP, forthcoming on Auset Records</h3>
+      <p>New EP due this autumn on her own label. Speed garage and UKG leaning, written and produced by Salam.</p>
+      <p class="tags">forthcoming<b>/</b>auset records<b>/</b>ukg<b>/</b>speed garage</p>
+    </article>
+
+    <article id="neo-financial-the-get">
+      <div class="datestack"><b>01</b><span>June 26</span></div>
+      <h3 class="post">Neo Financial's The Get: turning creativity into capital</h3>
+      <p>Interviewed for <strong>The Get</strong>, Neo Financial's series on how creative people build a business, on running <strong>Auset Records</strong> and turning a catalogue into infrastructure rather than a hobby.</p>
+      <p class="pull">Most artist press covers the records. This one covers the ownership.</p>
+      <p class="tags">press<b>/</b>neo financial<b>/</b>auset records<b>/</b>business</p>
+    </article>
+
+    <article id="free-d-hardway">
+      <div class="datestack"><b>—</b><span>Oct 25</span></div>
+      <h3 class="post">FREE D HARDWAY out on Auset Records</h3>
+      <p>Released through <strong>Auset Records</strong>, the Berlin label she founded and runs.</p>
+      <p class="tags">release<b>/</b>auset records</p>
+    </article>
+
+    <article id="peaches-launchleft">
+      <div class="datestack"><b>—</b><span>2023</span></div>
+      <h3 class="post">Peaches launches Isis Salam on LaunchLeft</h3>
+      <p><strong>Peaches</strong> selected Salam for <strong>LaunchLeft</strong>, the platform founded by <strong>Rain Phoenix</strong> where established artists launch the ones they believe in. Full episode on Apple Podcasts and YouTube.</p>
+      <p class="pull">Not a passing co-sign. An artist putting her own name behind another one.</p>
+      <p class="tags">co-sign<b>/</b>peaches<b>/</b>launchleft<b>/</b>rain phoenix<b>/</b>podcast</p>
+    </article>
+
+    <article id="paper-magazine">
+      <div class="datestack"><b>23</b><span>Mar 23</span></div>
+      <h3 class="post">PAPER: Electro-Rap Legend Isis Salam Goes Solo</h3>
+      <p><strong>PAPER Magazine</strong>, by Justin Moran, on the EP <em>4U MY DEAR IN LIEU OF FLOWERS</em> — self-produced, self-mixed, self-engineered, with <strong>Tyree Cooper</strong> and <strong>Kelvin Scholar</strong>. Deep house, nu-disco and spoken word, on strife, self-discovery and Black joy.</p>
+      <p class="pull">"Everything I do, I do it for the love."</p>
+      <p class="tags">press<b>/</b>paper magazine<b>/</b>tyree cooper<b>/</b>solo</p>
+    </article>
+
+    <article id="subban-catalogue">
+      <div class="datestack"><b>—</b><span>Catalogue</span></div>
+      <h3 class="post">Subb-An: Self Control, Only Now, Sinking Deeper</h3>
+      <p>Three vocals for <strong>Subb-An</strong>. <em>Self Control</em> and <em>Only Now</em> came out on <strong>One Records</strong> with Adam Shelton, and the remix package carries <strong>Melchior Productions Ltd</strong> and <strong>Akufen</strong> — which tells you which rooms this sits in. <em>Sinking Deeper</em> follows on Subb-An's own imprint.</p>
+      <p class="tags">feature<b>/</b>subb-an<b>/</b>one records<b>/</b>akufen<b>/</b>deep house</p>
+    </article>
+
+    <article id="swipe-prozak-benson">
+      <div class="datestack"><b>—</b><span>Catalogue</span></div>
+      <h3 class="post">Swipe — Prozak &amp; Benson feat. Isis Salam</h3>
+      <p>Out on <strong>Bluepress</strong>. One of a long run of records where the voice is hers and the name on the sleeve belongs to somebody else.</p>
+      <p class="tags">feature<b>/</b>prozak &amp; benson<b>/</b>bluepress</p>
+    </article>
+
+    <article id="sister-bliss-ministry-of-sound">
+      <div class="datestack"><b>—</b><span>2012</span></div>
+      <h3 class="post">Sister Bliss opened a Ministry of Sound mix with Fade 2 Black</h3>
+      <p><strong>Sister Bliss</strong> of Faithless started her Ministry of Sound mix with the Whatever/Whatever mix of <em>Fade 2 Black</em>, released under the Chinese Flash Mob name on Nervous Records.</p>
+      <p class="tags">archive<b>/</b>ministry of sound<b>/</b>sister bliss<b>/</b>chinese flash mob</p>
+    </article>
+
+    <article id="annie-mac-fade-2-black">
+      <div class="datestack"><b>—</b><span>2012</span></div>
+      <h3 class="post">Annie Mac championed Fade 2 Black</h3>
+      <p>Annie Mac got behind <em>Fade 2 Black</em> and label offers followed. Written and co-produced with the late <strong>Alixander III</strong> of Azari &amp; III, out on Nurvous Records with remixes from Blende, MRTN, Beckwith, Only Children and Whatever/Whatever.</p>
+      <p class="tags">archive<b>/</b>annie mac<b>/</b>alixander iii<b>/</b>nervous records</p>
+    </article>
+
+    <div class="nw-foot">
+      <span><a href="mailto:info@ausetrecords.com">info@ausetrecords.com</a></span>
+      <span>ausetrecords.com</span>
+      <span>@isissalam</span>
+      <span>Future Classics. Global Impact.</span>
+    </div>
+
+  </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><div class="footer-logo">AUSET <span>RECORDS</span></div><div class="footer-tagline">Future Classics. Global Impact. &middot; Berlin</div></div>
+      <div><div class="footer-col-label">Navigate</div><ul class="footer-col-links"><li><a href="index.html">Home</a></li><li><a href="artists.html">Artists</a></li><li><a href="music.html">Music</a></li><li><a href="press.html">Press</a></li><li><a href="news.html">News</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><div class="footer-col-label">Artists</div><ul class="footer-col-links"><li><a href="artists.html#isis">Isis Salam</a></li><li><a href="artists.html#olee">olee</a></li><li><a href="artists.html#cfm">Chinese Flash Mob</a></li></ul></div>
+      <div><div class="footer-col-label">Connect</div><ul class="footer-col-links"><li><a href="https://www.instagram.com/ausetrecords/" target="_blank">Instagram</a></li><li><a href="https://www.youtube.com/@ausetrecords" target="_blank">YouTube</a></li><li><a href="https://soundcloud.com/isissalam" target="_blank">SoundCloud</a></li><li><a href="feed.xml">RSS</a></li><li><a href="mailto:info@ausetrecords.com">info@ausetrecords.com</a></li></ul></div>
+    </div>
+    <div class="footer-bar"><div class="footer-bar-left">&copy; 2026 Auset Records &middot; Berlin</div><div class="footer-bar-right">Future Classics. Global Impact.</div></div>
+  </footer>
+</body>
+</html>
