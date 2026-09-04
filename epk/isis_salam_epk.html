@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isis Salam — Electronic Press Kit · Auset Records</title>
+<meta name="description" content="Isis Salam — performer, DJ, vocalist, label founder. Berlin. House, club, hip-hop, nu-disco. Auset Records.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600;1,700;1,900&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --bg-soft:#0c0c0c;
+    --bg-card:#111111;
+    --line:rgba(255,255,255,0.14);
+    --line-soft:rgba(255,255,255,0.07);
+    --ink:#f5f3f0;
+    --muted:#9a9895;
+    --muted-dim:#5c5a58;
+    --accent:#e63950;
+    --accent-dim:rgba(230,57,80,0.14);
+    --accent-line:rgba(230,57,80,0.45);
+    --serif:'Playfair Display', Georgia, serif;
+    --mono:'Space Mono', ui-monospace, monospace;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.5; overflow-x:hidden;}
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--accent); color:#fff;}
+
+  .eyebrow{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--accent); display:flex; align-items:center; gap:12px;
+  }
+  .eyebrow::after{content:""; height:1px; width:48px; background:linear-gradient(90deg,var(--accent-line),transparent);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100vh; display:flex; align-items:flex-end;
+    overflow:hidden; border-bottom:1px solid var(--line-soft);
+  }
+  .hero-bg{
+    position:absolute; inset:0; z-index:0;
+    background-size:cover; background-position:center 20%;
+    transform:scale(1.06);
+    animation:kenburns 22s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns{from{transform:scale(1.06);} to{transform:scale(1.14);}}
+  .hero::before{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.92) 92%);
+  }
+  .hero-inner{position:relative; z-index:2; padding:0 8vw 64px; max-width:1100px;}
+  .hero .eyebrow{margin-bottom:20px; opacity:0; animation:riseIn 0.9s ease 0.1s forwards;}
+  .wordmark{
+    font-family:var(--serif); font-weight:900; font-size:clamp(56px,11vw,128px); line-height:0.92;
+    letter-spacing:-0.01em; margin-bottom:20px;
+  }
+  .wordmark .line2{font-style:italic; display:block;}
+  .wordmark span{display:block; opacity:0; transform:translateY(28px); animation:riseIn 0.9s cubic-bezier(.2,.7,.3,1) forwards;}
+  .wordmark span:nth-child(1){animation-delay:0.2s;}
+  .wordmark span:nth-child(2){animation-delay:0.35s;}
+  @keyframes riseIn{to{opacity:1; transform:translateY(0);}}
+  .hero-role{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink);
+    opacity:0; animation:riseIn 0.9s ease 0.5s forwards;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between;
+    padding:16px 8vw; background:rgba(0,0,0,0.78);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft); transition:box-shadow 0.3s, border-color 0.3s;
+  }
+  .nav.scrolled{box-shadow:0 10px 30px rgba(0,0,0,0.5); border-color:var(--line);}
+  .nav-logo{font-family:var(--serif); font-weight:700; font-size:16px;}
+  .nav-logo span{color:var(--muted); font-family:var(--mono); font-weight:400; font-size:12px; margin-left:6px;}
+  .nav-links{display:flex; gap:26px; font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;}
+  .nav-links a{color:var(--muted); padding:6px 0; position:relative; transition:color 0.25s;}
+  .nav-links a::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform 0.3s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a.active{color:var(--ink);}
+  .nav-links a.active::after{transform:scaleX(1);}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .nav-toggle span{width:22px; height:1px; background:var(--ink);}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:88px 8vw; border-bottom:1px solid var(--line-soft); position:relative;}
+  .section-inner{max-width:1100px; margin:0 auto;}
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity 0.8s ease, transform 0.8s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+  .reveal.d1{transition-delay:0.08s;} .reveal.d2{transition-delay:0.16s;} .reveal.d3{transition-delay:0.24s;} .reveal.d4{transition-delay:0.32s;}
+
+  /* Bio */
+  .bio-head{font-family:var(--serif); font-weight:900; font-size:clamp(42px,7vw,76px); margin:22px 0 30px;}
+  .bio-text{max-width:680px; color:#d3d1cd; font-size:16px; line-height:1.8; margin-bottom:14px;}
+  .bio-text b{color:var(--ink); font-weight:600;}
+  .info-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:28px 40px; max-width:640px; margin-top:36px;}
+  .info-grid .k{font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-dim); margin-bottom:6px;}
+  .info-grid .v{font-size:16px;}
+
+  .brings-label{margin:56px 0 22px;}
+  .brings-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .brings-card{background:#000; padding:26px 28px;}
+  .brings-icon{width:10px; height:10px; border:1.5px solid var(--accent); border-radius:50%; margin-bottom:16px;}
+  .brings-card:nth-child(2n) .brings-icon{border-radius:2px; transform:rotate(45deg);}
+  .brings-card h3{font-family:var(--serif); font-weight:700; font-size:19px; margin-bottom:8px;}
+  .brings-card p{color:var(--muted); font-size:14px; line-height:1.6;}
+
+  /* Photos */
+  .photo-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .photo-grid figure{position:relative; overflow:hidden; border-radius:2px; background:var(--bg-card);}
+  .photo-grid img{width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.6s cubic-bezier(.2,.7,.3,1), filter 0.6s;}
+  .photo-grid figure:hover img{transform:scale(1.06);}
+  .photo-tall{grid-row:span 2;}
+  .photo-tall img, .photo-tall{aspect-ratio:2/3;}
+  .photo-wide{aspect-ratio:1/1;}
+  .photo-credit{font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:18px; letter-spacing:0.02em;}
+
+  /* Sound */
+  .genre-row{display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 40px;}
+  .genre-pill{font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; padding:8px 14px; border:1px solid var(--line); border-radius:999px; color:var(--muted);}
+  .discog-list{border-top:1px solid var(--line);}
+  .discog-row{
+    display:flex; align-items:baseline; gap:22px; padding:18px 4px; border-bottom:1px solid var(--line);
+    cursor:pointer; background:none; border-left:none; border-right:none; border-top:none; width:100%; text-align:left;
+    font-family:inherit; color:inherit; transition:padding-left 0.25s, background 0.25s;
+  }
+  .discog-row:hover{padding-left:12px; background:var(--line-soft);}
+  .discog-row.active{background:var(--accent-dim);}
+  .discog-row.active .discog-label{color:var(--accent);}
+  .discog-tag{font-family:var(--mono); font-size:11px; color:var(--muted-dim); width:130px; flex-shrink:0;}
+  .discog-label{font-family:var(--serif); font-style:italic; font-size:18px; color:#e4e2df; transition:color 0.25s;}
+
+  .now-playing-card{
+    margin-top:32px; border:1px solid var(--line); border-radius:10px; padding:22px 24px;
+    display:flex; align-items:center; gap:18px; background:var(--bg-card);
+  }
+  .np-play{
+    width:44px; height:44px; border-radius:50%; background:var(--accent); color:#fff; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:14px;
+  }
+  .np-title{font-family:var(--serif); font-weight:700; font-size:17px;}
+  .np-sub{font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:3px;}
+  .np-eq{display:inline-flex; align-items:flex-end; gap:2px; height:12px; margin-left:auto;}
+  .sc-embed{margin-top:14px; border-radius:10px; overflow:hidden;}
+  .np-unavailable{font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:14px;}
+  .np-unavailable a{color:var(--ink); border-bottom:1px solid var(--line);}
+  .np-eq span{width:2px; background:var(--accent); height:3px; border-radius:1px; animation:eqmove 0.9s ease-in-out infinite;}
+  .np-eq span:nth-child(1){animation-delay:0s;} .np-eq span:nth-child(2){animation-delay:0.15s;}
+  .np-eq span:nth-child(3){animation-delay:0.3s;} .np-eq span:nth-child(4){animation-delay:0.45s;}
+  @keyframes eqmove{0%,100%{height:3px;} 50%{height:12px;}}
+  .catalog-link{margin-top:20px; font-family:var(--mono); font-size:12px; color:var(--muted);}
+  .catalog-link a{color:var(--ink); border-bottom:1px solid var(--line);}
+  .featured-set{margin:0 0 42px;}
+  .featured-set-label{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--muted); margin-bottom:12px;
+  }
+  .featured-set-frame{border:1px solid var(--line); border-radius:10px; overflow:hidden; line-height:0;}
+  .featured-set-credit{font-family:var(--mono); font-size:11px; color:var(--muted-dim); margin-top:10px;}
+  .featured-set-credit a{color:var(--muted); border-bottom:1px solid var(--line);}
+
+  /* Press */
+  .press-list{border-top:1px solid var(--line);}
+  .press-row{display:flex; gap:24px; padding:18px 4px; border-bottom:1px solid var(--line); align-items:baseline;}
+  a.press-row{color:inherit; text-decoration:none; transition:background 0.2s;}
+  a.press-row:hover{background:#161414;}
+  .press-tag{font-family:var(--mono); font-size:11px; color:var(--muted-dim); width:150px; flex-shrink:0;}
+  .press-desc{font-family:var(--serif); font-style:italic; font-size:16px; color:#dcdad7;}
+  .archive-link{margin-top:20px; font-family:var(--mono); font-size:12px; color:var(--muted);}
+  .archive-link a{color:var(--ink); border-bottom:1px solid var(--line);}
+
+  /* Cards grid (Links) */
+  .card-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  .p-card{border:1px solid var(--line); background:var(--bg-card); border-radius:10px; padding:22px 24px; transition:border-color 0.25s, transform 0.25s, background 0.25s; display:block;}
+  .p-card:hover{border-color:var(--accent-line); transform:translateY(-3px); background:#161414;}
+  .p-card .k{font-family:var(--mono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted-dim); margin-bottom:8px;}
+  .p-card .name{font-family:var(--serif); font-weight:700; font-size:19px; margin-bottom:4px; display:flex; align-items:center; gap:8px;}
+  .p-card .sub{font-family:var(--mono); font-size:12px; color:var(--muted);}
+  .p-card .arrow{opacity:0; transform:translateX(-4px); transition:all 0.25s; color:var(--accent); font-size:15px;}
+  .p-card:hover .arrow{opacity:1; transform:translateX(0);}
+
+  /* Contact */
+  .contact-head{font-family:var(--serif); font-size:clamp(34px,5.5vw,58px); line-height:1.15; margin:22px 0 40px;}
+  .contact-head em{font-style:italic; color:var(--muted);}
+  .contact-rows{display:grid; grid-template-columns:repeat(2,1fr); gap:22px 40px; max-width:680px;}
+  .contact-item .k{font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-dim); margin-bottom:6px;}
+  .contact-item .v{font-size:16px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:color 0.2s;}
+  .contact-item .v:hover{color:var(--accent);}
+  .copy-flag{font-family:var(--mono); font-size:10px; color:var(--accent); opacity:0; transition:opacity 0.2s;}
+  .copy-flag.show{opacity:1;}
+
+  /* Footer */
+  footer{padding:44px 8vw 34px;}
+  .footer-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-family:var(--mono); font-size:11px; color:var(--muted-dim); letter-spacing:0.03em;
+  }
+
+  @media (max-width:860px){
+    .info-grid{grid-template-columns:1fr 1fr;}
+    .brings-grid{grid-template-columns:1fr;}
+    .photo-grid{grid-template-columns:1fr 1fr;}
+    .card-grid{grid-template-columns:1fr;}
+    .contact-rows{grid-template-columns:1fr;}
+    .discog-tag{width:96px;}
+    .nav-links{
+      position:fixed; top:60px; left:0; right:0; background:#000;
+      flex-direction:column; gap:0; padding:8px 8vw 20px; border-bottom:1px solid var(--line);
+      transform:translateY(-130%); opacity:0; transition:all 0.3s; pointer-events:none;
+    }
+    .nav-links.open{transform:translateY(0); opacity:1; pointer-events:auto;}
+    .nav-links a{padding:14px 0; border-bottom:1px solid var(--line-soft); width:100%;}
+    .nav-toggle{display:flex;}
+    section{padding:64px 6vw;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg" style="background-image:url('isis-assets/hero-teal.jpg');"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Electronic Press Kit · 2026</div>
+    <h1 class="wordmark"><span>ISIS</span><span class="line2">SALAM</span></h1>
+    <div class="hero-role">Performer · DJ · Vocalist · Auset Records · Berlin</div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav" id="siteNav">
+  <div class="nav-logo">Isis Salam <span>· EPK</span></div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="#bio" data-nav>Bio</a>
+    <a href="#photos" data-nav>Photos</a>
+    <a href="#sound" data-nav>Sound</a>
+    <a href="#press" data-nav>Press &amp; Credits</a>
+    <a href="#links" data-nav>Links</a>
+    <a href="#contact" data-nav>Contact</a>
+  </div>
+</nav>
+
+<!-- BIO -->
+<section id="bio">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Artist</div>
+    <h2 class="bio-head reveal d1">Unstoppable.</h2>
+
+    <p class="bio-text reveal d2">Isis Salam is a performer, vocalist, DJ, and label founder working where house music's pulse meets hip-hop's urgency. Nigerian-born, Toronto-raised, Berlin-rooted.</p>
+    <p class="bio-text reveal d2">She came up in Canadian electro-rap duo <b>Thunderheist</b> (Big Dada / Ninja Tune, JUNO nominated) and has spent two decades building a catalogue that refuses categorisation. On the floor, she moves between deep bass-heavy house and shimmering nu-disco with the ease of someone who's always known exactly where she's going.</p>
+    <p class="bio-text reveal d2">A seasoned model and performer, Isis has walked fashion shows across Canada and Berlin, and spent a month on a fashion and music cultural exchange tour in China, visiting textile factories and collaborating with Chinese and Canadian designers.</p>
+    <p class="bio-text reveal d2">Her music has appeared in <b>The Wrestler</b>, <b>Jackass</b>, and campaigns for <b>Maybelline</b> and <b>Puma</b>. Press credits include <b>Fashion Magazine Canada</b>, <b>Nylon</b>, and the <b>Nylon Japan Kawaii</b> edition. She has performed at <b>SXSW</b>, <b>Melt Festival</b>, <b>Sonar</b>, and <b>ADE</b>, and appeared on <b>Jimmy Kimmel Live</b>. Collaborative credits include Chicago house pioneer <b>Tyree Cooper</b>.</p>
+    <p class="bio-text reveal d2">Co-signed by fellow Canadian electronic artist <b>Peaches</b>. Founder of <b>Auset Records</b> — Future Classics. Global Impact.</p>
+
+    <div class="info-grid reveal d3">
+      <div><span class="k">Based</span><span class="v">Toronto / Berlin</span></div>
+      <div><span class="k">Origin</span><span class="v">Lagos · Toronto · Berlin</span></div>
+      <div><span class="k">Genre</span><span class="v">House · Club · Hip-Hop · Nu-Disco</span></div>
+      <div><span class="k">Experience</span><span class="v">20+ years international</span></div>
+    </div>
+
+    <div class="eyebrow brings-label reveal d4">What She Brings</div>
+    <div class="brings-grid reveal d4">
+      <div class="brings-card">
+        <div class="brings-icon"></div>
+        <h3>Live Performance</h3>
+        <p>High-energy vocal and MC sets. Crowd connection is the foundation, not an afterthought.</p>
+      </div>
+      <div class="brings-card">
+        <div class="brings-icon"></div>
+        <h3>DJ Set</h3>
+        <p>House, club, nu-disco, UKG. Dancefloor-functional, fashion-forward, no genre prison.</p>
+      </div>
+      <div class="brings-card">
+        <div class="brings-icon"></div>
+        <h3>Fashion Experience</h3>
+        <p>Walked shows in Canada, Berlin, and China. Editorial credits in Nylon and Fashion Magazine Canada.</p>
+      </div>
+      <div class="brings-card">
+        <div class="brings-icon"></div>
+        <h3>Stage Presence</h3>
+        <p>Two decades of performance. Reads rooms, commands space, elevates the visual program.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section id="photos">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Photos</div>
+    <div class="photo-grid reveal d1" style="margin-top:26px;">
+      <figure class="photo-tall">
+        <img src="isis-assets/hero-teal.jpg" alt="Isis Salam — photo by VonHell">
+      </figure>
+      <figure class="photo-wide">
+        <img src="isis-assets/fly-tee.jpg" alt="Isis Salam — Bold. Authentic.">
+      </figure>
+      <figure class="photo-wide">
+        <img src="isis-assets/maxim-bocken.jpg" alt="Isis Salam — photo by Maxim Bocken">
+      </figure>
+      <figure class="photo-wide">
+        <img src="isis-assets/bobcut.jpg" alt="Isis Salam — portrait">
+      </figure>
+      <figure class="photo-wide">
+        <img src="isis-assets/pink-lion.jpg" alt="Isis Salam — editorial">
+      </figure>
+    </div>
+    <div class="photo-credit reveal d2">Photos © VonHell, © Maxim Bocken · High-res files available on request · info@ausetrecords.com</div>
+  </div>
+</section>
+
+<!-- SOUND -->
+<section id="sound">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Sound</div>
+    <div class="genre-row reveal d1">
+      <span class="genre-pill">House</span>
+      <span class="genre-pill">Club</span>
+      <span class="genre-pill">Nu-Disco</span>
+      <span class="genre-pill">Electronic</span>
+      <span class="genre-pill">Hip-Hop</span>
+      <span class="genre-pill">Afro-Sonic</span>
+      <span class="genre-pill">UKG</span>
+      <span class="genre-pill">Vocal</span>
+    </div>
+
+    <div class="featured-set reveal d2">
+      <div class="featured-set-label">Featured Releases</div>
+      <div class="featured-set-frame">
+        <iframe width="100%" height="300" scrolling="no" frameborder="no"
+          allow="autoplay; encrypted-media" loading="lazy" title="Featured Releases — Isis Salam on SoundCloud"
+          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A229670051&color=%236655cc&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
+      </div>
+      <div class="featured-set-credit">
+        <a href="https://soundcloud.com/isissalam" target="_blank" rel="noopener">Isis Salam</a> ·
+        <a href="https://soundcloud.com/isissalam/sets/feat" target="_blank" rel="noopener">Featured Releases</a>
+      </div>
+    </div>
+
+    <div class="discog-list reveal d2" id="discogList">
+      <button class="discog-row" data-title="Jerk It" data-sub="Thunderheist — Big Dada / Ninja Tune" data-url="">
+        <span class="discog-tag">Thunderheist</span>
+        <span class="discog-label">Jerk It — Big Dada / Ninja Tune</span>
+      </button>
+      <button class="discog-row active" data-title="Feel For You" data-sub="Subb-An ft. Isis Salam — Mixmag Premiere — 101K plays" data-url="https://soundcloud.com/mixmag-1/premiere-subb-an-ft-isis-salam-feel-for-you">
+        <span class="discog-tag">Mixmag Premiere</span>
+        <span class="discog-label">Subb-An ft. Isis Salam — Feel For You — 101K plays</span>
+      </button>
+      <button class="discog-row" data-title="Self Control" data-sub="Subb-An / One — 142K plays" data-url="">
+        <span class="discog-tag">Subb-An / One</span>
+        <span class="discog-label">Self Control ft. Isis Salam — 142K plays</span>
+      </button>
+      <button class="discog-row" data-title="Nasty Girl" data-sub="Exploited ft. Kruse &amp; Nuernberg — 54.7K plays" data-url="">
+        <span class="discog-tag">Exploited</span>
+        <span class="discog-label">Nasty Girl ft. Kruse &amp; Nuernberg — 54.7K plays</span>
+      </button>
+      <button class="discog-row" data-title="Bags" data-sub="Hatiras — Dirtybird Select — 34.9K plays" data-url="">
+        <span class="discog-tag">Dirtybird Select</span>
+        <span class="discog-label">Hatiras — Bags ft. Isis Salam — 34.9K plays</span>
+      </button>
+      <button class="discog-row" data-title="Swipe" data-sub="Prozak &amp; Benson — Bluepress" data-url="">
+        <span class="discog-tag">Bluepress</span>
+        <span class="discog-label">Prozak &amp; Benson — Swipe ft. Isis Salam</span>
+      </button>
+    </div>
+
+    <div class="now-playing-card reveal d3">
+      <div class="np-play" id="npPlay">▶</div>
+      <div>
+        <div class="np-title" id="npTitle">Feel For You</div>
+        <div class="np-sub" id="npSub">Subb-An ft. Isis Salam — Mixmag Premiere — 101K plays</div>
+      </div>
+      <div class="np-eq" id="npEq"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="sc-embed" id="scEmbed" style="display:none;">
+      <iframe id="scFrame" width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay" src=""></iframe>
+    </div>
+    <div class="np-unavailable" id="npUnavailable" style="display:none;">
+      Preview unavailable for this track — full catalog on <a href="https://soundcloud.com/isissalam" target="_blank" rel="noopener">soundcloud.com/isissalam</a>
+    </div>
+
+    <div class="catalog-link reveal d3">Full catalog: <a href="https://soundcloud.com/isissalam" target="_blank" rel="noopener">soundcloud.com/isissalam</a></div>
+  </div>
+</section>
+
+<!-- PRESS & CREDITS -->
+<section id="press">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Press &amp; Credits</div>
+    <div class="press-list reveal d1" style="margin-top:26px;">
+      <div class="press-row"><span class="press-tag">Fashion Mag (CA)</span><span class="press-desc">Featured editorial</span></div>
+      <div class="press-row"><span class="press-tag">Nylon Magazine</span><span class="press-desc">Featured — incl. Nylon Japan Kawaii edition</span></div>
+      <div class="press-row"><span class="press-tag">Maybelline</span><span class="press-desc">Campaign placement — music licensing</span></div>
+      <div class="press-row"><span class="press-tag">Puma</span><span class="press-desc">Campaign placement — music licensing</span></div>
+      <div class="press-row"><span class="press-tag">The Wrestler</span><span class="press-desc">Film placement — music supervision</span></div>
+      <div class="press-row"><span class="press-tag">Jackass</span><span class="press-desc">Sync placement — composition + master</span></div>
+      <div class="press-row"><span class="press-tag">Juno Awards</span><span class="press-desc">Nominated — Thunderheist (Big Dada / Ninja Tune)</span></div>
+      <div class="press-row"><span class="press-tag">Third Side Music</span><span class="press-desc">Publishing administration — international catalog</span></div>
+    </div>
+
+    <div class="eyebrow brings-label reveal d2" style="margin-top:56px;">Selected Press Clippings</div>
+    <div class="press-list reveal d2" style="margin-top:26px;">
+      <a class="press-row" href="https://www.papermag.com/isis-salam-2659646167.html" target="_blank" rel="noopener">
+        <span class="press-tag">PAPER</span><span class="press-desc">"Electro-Rap Legend Isis Salam Goes Solo" — Justin Moran</span>
+      </a>
+      <div class="press-row"><span class="press-tag">LaunchLeft Podcast</span><span class="press-desc">"Peaches Launches Isis Salam"</span></div>
+      <div class="press-row"><span class="press-tag">Mundane</span><span class="press-desc">"Isis Salam Announces New Album (4U)(MYDEAR)(IN LUE OF FLOWERS) With Powerful Single 'FlyTrap'"</span></div>
+      <div class="press-row"><span class="press-tag">Wonderland</span><span class="press-desc">Premiere: "Bills N Tings"</span></div>
+      <div class="press-row"><span class="press-tag">Premiere</span><span class="press-desc">"Berlin-Based Nigerian Isis Salam Is 'Westcoast Chillin'' On Swaggering New Track" — Gareth O'Malley</span></div>
+      <div class="press-row"><span class="press-tag">Fashion Magazine</span><span class="press-desc">Cover feature — Canada edition</span></div>
+      <a class="press-row" href="https://neofinancial.com/the-get/isis-salam" target="_blank" rel="noopener">
+        <span class="press-tag">The Get · Neo Financial</span><span class="press-desc">"Musical Multihyphenate Isis Salam Discusses Turning Creativity Into Long-Term Capital" — Elio Iannacci</span>
+      </a>
+    </div>
+
+    <div class="archive-link reveal d2">Full press archive: <a href="https://ausetrecords.com/press" target="_blank" rel="noopener">ausetrecords.com/press</a></div>
+  </div>
+</section>
+
+<!-- LINKS -->
+<section id="links">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Find Her</div>
+    <div class="card-grid reveal d1" style="margin-top:26px;">
+      <a class="p-card" href="https://ausetrecords.com" target="_blank" rel="noopener">
+        <div class="k">Website</div><div class="name">ausetrecords.com <span class="arrow">→</span></div><div class="sub">Full bio, videos, press</div>
+      </a>
+      <a class="p-card" href="https://instagram.com/isissalam" target="_blank" rel="noopener">
+        <div class="k">Instagram</div><div class="name">@isissalam <span class="arrow">→</span></div><div class="sub">Visual world · updates</div>
+      </a>
+      <a class="p-card" href="https://soundcloud.com/isissalam" target="_blank" rel="noopener">
+        <div class="k">SoundCloud</div><div class="name">ISIS SALAM <span class="arrow">→</span></div><div class="sub">Mixes · demos · releases</div>
+      </a>
+      <a class="p-card" href="https://open.spotify.com/artist/3bYWS9Hq4G2gF2Cb6rnRb2" target="_blank" rel="noopener">
+        <div class="k">Spotify</div><div class="name">Isis Salam <span class="arrow">→</span></div><div class="sub">Full discography</div>
+      </a>
+      <a class="p-card" href="https://isissalam.bandcamp.com/" target="_blank" rel="noopener">
+        <div class="k">Bandcamp</div><div class="name">Isis Salam <span class="arrow">→</span></div><div class="sub">Catalog · direct support</div>
+      </a>
+      <a class="p-card" href="https://ausetrecords.com/videos" target="_blank" rel="noopener">
+        <div class="k">Video</div><div class="name">Visual Work <span class="arrow">→</span></div><div class="sub">ausetrecords.com/videos</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Contact</div>
+    <h2 class="contact-head reveal d1"><em>Ready to</em><br><strong>make the room move.</strong></h2>
+    <div class="contact-rows reveal d2">
+      <div class="contact-item">
+        <div class="k">Bookings &amp; Enquiries</div>
+        <div class="v" data-copy="info@ausetrecords.com">info@ausetrecords.com <span class="copy-flag">copied ✓</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="k">Press</div>
+        <div class="v" data-copy="info@ausetrecords.com">info@ausetrecords.com <span class="copy-flag">copied ✓</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="k">Direct</div>
+        <div class="v" data-copy="isissalam@ausetllc.com">isissalam@ausetllc.com <span class="copy-flag">copied ✓</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="k">Instagram</div>
+        <div class="v"><a href="https://instagram.com/isissalam" target="_blank" rel="noopener">@isissalam</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="k">Based</div>
+        <div class="v">Toronto / Berlin</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bottom">
+    <span>© 2026 ISIS SALAM · AUSET RECORDS · FUTURE CLASSICS. GLOBAL IMPACT.</span>
+    <span>Electronic Press Kit · Berlin</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll shadow + mobile toggle
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10));
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll-spy
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('[data-nav]');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => spy.observe(s));
+
+  // Reveal on scroll
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Discography -> now playing card
+  const rows = document.querySelectorAll('.discog-row');
+  const npTitle = document.getElementById('npTitle');
+  const npSub = document.getElementById('npSub');
+  const npEq = document.getElementById('npEq');
+  const scEmbed = document.getElementById('scEmbed');
+  const scFrame = document.getElementById('scFrame');
+  const npUnavailable = document.getElementById('npUnavailable');
+
+  function playRow(row, autoplay) {
+    rows.forEach(r => r.classList.remove('active'));
+    row.classList.add('active');
+    npTitle.textContent = row.dataset.title;
+    npSub.textContent = row.dataset.sub;
+    const url = row.dataset.url;
+    if (url) {
+      scFrame.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%236655cc&auto_play=${autoplay}&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false`;
+      scEmbed.style.display = 'block';
+      npUnavailable.style.display = 'none';
+      npEq.style.opacity = '1';
+    } else {
+      scFrame.src = '';
+      scEmbed.style.display = 'none';
+      npUnavailable.style.display = 'block';
+      npEq.style.opacity = '0.25';
+    }
+  }
+
+  rows.forEach(row => {
+    row.addEventListener('click', () => playRow(row, true));
+  });
+  // Show the active track's player on page load, without autoplaying audio
+  playRow(document.querySelector('.discog-row.active'), false);
+
+  // Copy to clipboard on contact rows
+  document.querySelectorAll('[data-copy]').forEach(el => {
+    el.addEventListener('click', () => {
+      const text = el.dataset.copy;
+      navigator.clipboard.writeText(text).then(() => {
+        const flag = el.querySelector('.copy-flag');
+        flag.classList.add('show');
+        setTimeout(() => flag.classList.remove('show'), 1500);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

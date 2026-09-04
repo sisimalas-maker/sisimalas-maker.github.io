@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>olee — Electronic Press Kit · Auset Records</title>
+<meta name="description" content="olee — producer, vocalist, DJ. Berlin. Vibey dubby breakbeats — UKG, D&B, breakbeats. Auset Records.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600;1,700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --bg-soft:#0d0d0d;
+    --bg-card:#111111;
+    --line:rgba(255,255,255,0.16);
+    --line-soft:rgba(255,255,255,0.08);
+    --ink:#ffffff;
+    --muted:#9a9a9a;
+    --muted-dim:#5c5c5c;
+    --accent:#ffffff;
+    --accent-dim:rgba(255,255,255,0.08);
+    --accent-line:rgba(255,255,255,0.45);
+    --serif: 'Playfair Display', Georgia, serif;
+    --mono: 'Space Mono', ui-monospace, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:#fff; color:#000;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink);
+    display:flex; align-items:center; gap:12px;
+  }
+  .eyebrow::after{content:""; height:1px; width:48px; background:var(--line);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:64px 8vw 56px;
+    overflow:hidden;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .hero-ghost{
+    position:absolute; top:-4vw; left:6vw;
+    font-family:var(--serif); font-weight:900;
+    font-size:min(28vw, 340px);
+    color:transparent;
+    -webkit-text-stroke:1px rgba(255,255,255,0.08);
+    line-height:1; z-index:0; user-select:none; pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:1; max-width:1100px;}
+  .hero .eyebrow{margin-bottom:22px;}
+  .wordmark{
+    font-family:var(--serif); font-weight:900; font-size:clamp(64px,12vw,140px);
+    line-height:0.9; letter-spacing:-0.02em; margin-bottom:22px;
+    opacity:0; transform:translateY(24px);
+    animation:riseIn 0.9s cubic-bezier(.2,.7,.3,1) 0.15s forwards;
+  }
+  .hero-pitch{
+    font-family:var(--serif); font-style:italic; font-size:19px; color:var(--muted);
+    margin:2px 0 24px; max-width:480px;
+  }
+  .hero-role{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--ink); opacity:0.9; margin-bottom:8px;
+  }
+  .hero-genres{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--muted);
+  }
+  @keyframes riseIn{to{opacity:1; transform:translateY(0);}}
+
+  /* ---------- TURNTABLE ---------- */
+  .turntable-band{
+    position:relative;
+    overflow:hidden;
+    background:radial-gradient(ellipse at center, #111111 0%, #000000 70%);
+    padding:70px 8vw 40px;
+    display:flex; flex-direction:column; align-items:center; gap:22px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .turntable-band::before{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:40%;
+    background:linear-gradient(to top, rgba(255,255,255,0.06), transparent);
+    pointer-events:none;
+  }
+  .turntable{
+    position:relative;
+    width:min(58vw, 420px); aspect-ratio:1/1;
+  }
+  .glow{
+    position:absolute; inset:-18%; z-index:0;
+    background:radial-gradient(circle, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 65%);
+    filter:blur(6px);
+  }
+  .platter{
+    position:relative; z-index:1;
+    width:100%; height:100%; border-radius:50%;
+    overflow:hidden;
+    box-shadow:
+      0 0 0 8px #000000,
+      0 0 0 9px rgba(255,255,255,0.12),
+      0 40px 80px -20px rgba(0,0,0,0.85);
+    animation:spin 7s linear infinite;
+    animation-play-state:running;
+  }
+  .platter img{width:100%; height:100%; object-fit:cover; display:block;}
+  .platter::after{
+    content:""; position:absolute; inset:0; border-radius:50%;
+    background:repeating-radial-gradient(circle at center, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 4px);
+    mix-blend-mode:multiply; opacity:0.6;
+  }
+  .platter::before{
+    content:""; position:absolute; inset:0; border-radius:50%;
+    box-shadow:inset 0 0 60px rgba(0,0,0,0.6);
+    z-index:2;
+  }
+  @keyframes spin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+  .turntable.is-playing .platter{animation-duration:2.4s;}
+
+  .tonearm{
+    position:absolute; z-index:3;
+    top:-6%; right:-12%;
+    width:46%; height:70%;
+    transform-origin: 88% 10%;
+    transform:rotate(-32deg);
+    transition:transform 1.1s cubic-bezier(.3,.9,.4,1);
+    pointer-events:none;
+  }
+  .turntable.is-playing .tonearm{transform:rotate(-4deg);}
+  .tonearm svg{width:100%; height:100%; overflow:visible;}
+
+  .now-playing{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.08em; color:var(--muted);
+    display:flex; align-items:center; gap:10px; text-align:center; min-height:18px;
+  }
+  .now-playing .dot{width:6px; height:6px; border-radius:50%; background:var(--muted-dim);}
+  .turntable-band.is-playing .now-playing{color:var(--ink);}
+  .turntable-band.is-playing .now-playing .dot{background:#fff; box-shadow:0 0 8px rgba(255,255,255,0.6);}
+  .eq{display:inline-flex; align-items:flex-end; gap:2px; height:12px;}
+  .eq span{width:2px; background:rgba(255,255,255,0.2); height:3px; border-radius:1px;}
+  .is-playing .eq span{background:#fff; animation:eqmove 0.9s ease-in-out infinite;}
+  .is-playing .eq span:nth-child(1){animation-delay:0s;}
+  .is-playing .eq span:nth-child(2){animation-delay:0.15s;}
+  .is-playing .eq span:nth-child(3){animation-delay:0.3s;}
+  .is-playing .eq span:nth-child(4){animation-delay:0.45s;}
+  @keyframes eqmove{0%,100%{height:3px;} 50%{height:12px;}}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:10;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 8vw;
+    background:rgba(0,0,0,0.78);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+    transition:box-shadow 0.3s, border-color 0.3s;
+  }
+  .nav.scrolled{box-shadow:0 10px 30px rgba(0,0,0,0.5); border-color:var(--line);}
+  .nav-logo{font-family:var(--serif); font-weight:700; font-size:16px;}
+  .nav-logo span{color:var(--muted); font-family:var(--mono); font-weight:400; font-size:12px; margin-left:6px;}
+  .nav-links{display:flex; gap:28px; font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase;}
+  .nav-links a{color:var(--muted); padding:6px 0; position:relative; transition:color 0.25s;}
+  .nav-links a::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:#fff; transform:scaleX(0); transform-origin:left; transition:transform 0.3s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a.active{color:var(--ink);}
+  .nav-links a.active::after{transform:scaleX(1);}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .nav-toggle span{width:22px; height:1px; background:var(--ink);}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:88px 8vw; border-bottom:1px solid var(--line-soft); position:relative;}
+  .section-inner{max-width:1100px; margin:0 auto;}
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity 0.8s ease, transform 0.8s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+  .reveal.d1{transition-delay:0.08s;} .reveal.d2{transition-delay:0.16s;} .reveal.d3{transition-delay:0.24s;} .reveal.d4{transition-delay:0.32s;}
+
+  /* Bio */
+  .bio-head{font-family:var(--sans); font-weight:700; font-size:clamp(32px,4.8vw,52px); line-height:1.2; letter-spacing:-0.01em; margin:22px 0 30px;}
+  .bio-head em{font-style:normal; font-weight:700;}
+  .bio-text{max-width:640px; color:#d6d6d6; font-size:16px; line-height:1.8; margin-bottom:14px;}
+  .bio-text b{color:var(--ink); font-weight:600;}
+  .info-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:28px 40px; max-width:640px; margin-top:36px;}
+  .info-grid .k{font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-dim); margin-bottom:6px;}
+  .info-grid .v{font-size:16px;}
+
+  /* Tracks */
+  .tracks-layout{display:grid; grid-template-columns:1fr 1.3fr; gap:60px; align-items:start;}
+  .ep-card{position:sticky; top:100px;}
+  .ep-disc{width:100%; max-width:340px; aspect-ratio:1/1; border-radius:50%; overflow:hidden; margin:0 auto 16px; box-shadow:0 0 0 6px #000, 0 30px 60px -20px rgba(0,0,0,0.8);}
+  .ep-disc img{width:100%; height:100%; object-fit:cover;}
+  .ep-caption{font-family:var(--mono); font-size:11px; color:var(--muted); text-align:center; letter-spacing:0.04em;}
+  .yt-embed{margin-top:18px; max-width:340px; margin-left:auto; margin-right:auto;}
+  .yt-embed-inner{position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; background:#000;}
+  .yt-embed-inner iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+  .track-list{border-top:1px solid var(--line);}
+  .track{
+    display:flex; align-items:center; gap:20px;
+    padding:18px 4px; border-bottom:1px solid var(--line);
+    cursor:pointer; background:none; border-left:none; border-right:none; border-top:none; width:100%; text-align:left;
+    font-family:inherit; color:inherit;
+    transition:padding-left 0.25s, background 0.25s, color 0.25s;
+  }
+  .track:hover{padding-left:12px; background:var(--line-soft);}
+  .track-num{font-family:var(--mono); font-size:12px; color:var(--muted-dim); width:22px; flex-shrink:0;}
+  .track-name{font-family:var(--serif); font-style:italic; font-size:19px; color:#e6e6e6; flex:1; transition:color 0.25s;}
+  .track-icon{width:16px; height:16px; opacity:0; flex-shrink:0; transition:opacity 0.25s;}
+  .track.active{background:#fff;}
+  .track.active .track-name{color:#000; font-weight:600;}
+  .track.active .track-num{color:#000;}
+  .track.active .track-icon{opacity:1; color:#000;}
+  .track:hover .track-name{color:#fff;}
+
+  /* Recent Wins */
+  .wins-list{max-width:680px; border-top:1px solid var(--line);}
+  .win-item{display:flex; gap:20px; padding:24px 0; border-bottom:1px solid var(--line);}
+  .win-num{font-family:var(--mono); font-size:12px; color:var(--muted-dim); flex-shrink:0; padding-top:4px;}
+  .win-body .win-title{font-family:var(--serif); font-weight:700; font-size:19px; margin-bottom:4px;}
+  .win-body .win-sub{font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:0.02em;}
+
+  /* Links (Linktree-style stack) */
+  .link-stack{max-width:560px; display:flex; flex-direction:column; gap:14px;}
+  .link-featured{
+    padding:24px 26px; border:1px solid var(--ink); border-radius:14px; text-align:center;
+    font-family:var(--mono); font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+    transition:background 0.25s, color 0.25s;
+  }
+  .link-featured:hover{background:#fff; color:#000;}
+  .link-row{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:20px 24px; border:1px solid var(--line); border-radius:12px;
+    transition:border-color 0.25s, background 0.25s, transform 0.25s;
+  }
+  .link-row:hover{border-color:var(--ink); background:var(--bg-soft); transform:translateY(-2px);}
+  .link-row .label{font-family:var(--serif); font-weight:700; font-size:18px;}
+  .link-row .sub{font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:0.03em; margin-top:2px;}
+  .link-row .arrow{font-size:16px; color:var(--ink); opacity:0.5; transition:opacity 0.25s, transform 0.25s;}
+  .link-row:hover .arrow{opacity:1; transform:translateX(3px);}
+
+  /* Contact */
+  .contact-row{display:flex; flex-wrap:wrap; align-items:center; gap:18px;}
+  .mail-btn{
+    font-family:var(--mono); font-size:14px; letter-spacing:0.02em;
+    border:1px solid var(--ink); color:var(--ink);
+    padding:14px 22px; border-radius:8px; display:inline-flex; align-items:center; gap:10px;
+    transition:background 0.25s, color 0.25s;
+  }
+  .mail-btn:hover{background:#fff; color:#000;}
+  .copy-hint{font-family:var(--mono); font-size:11px; color:var(--muted-dim);}
+  .copy-hint.copied{color:var(--ink);}
+
+  /* Footer */
+  footer{padding:56px 8vw 34px;}
+  .footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; margin-bottom:48px;}
+  .footer-word{font-family:var(--serif); font-weight:700; font-size:22px;}
+  .footer-cols{display:flex; gap:56px; flex-wrap:wrap;}
+  .footer-col .k{font-family:var(--mono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted-dim); margin-bottom:6px;}
+  .footer-col .v{font-size:14px; color:#d6d6d6;}
+  .footer-bottom{border-top:1px solid var(--line-soft); padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-family:var(--mono); font-size:11px; color:var(--muted-dim); letter-spacing:0.03em;}
+
+  @media (max-width:860px){
+    .tracks-layout{grid-template-columns:1fr;}
+    .ep-card{position:static;}
+    .info-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{
+      position:fixed; top:60px; left:0; right:0; background:#000;
+      flex-direction:column; gap:0; padding:8px 8vw 20px;
+      border-bottom:1px solid var(--line);
+      transform:translateY(-130%); opacity:0; transition:all 0.3s; pointer-events:none;
+    }
+    .nav-links.open{transform:translateY(0); opacity:1; pointer-events:auto;}
+    .nav-links a{padding:14px 0; border-bottom:1px solid var(--line-soft); width:100%;}
+    .nav-toggle{display:flex;}
+    section{padding:64px 6vw;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-ghost">olee</div>
+  <div class="hero-inner">
+    <div class="eyebrow">Electronic Press Kit · Auset Records · 2026</div>
+    <h1 class="wordmark">olee</h1>
+    <p class="hero-pitch">Vibey dubby breakbeats.</p>
+    <div class="hero-role">Producer · Vocalist · DJ · Berlin</div>
+    <div class="hero-genres">UKG · D&amp;B · Breakbeats</div>
+  </div>
+</header>
+
+<!-- TURNTABLE -->
+<div class="turntable-band" id="turntableBand">
+  <div class="turntable" id="turntable">
+    <div class="glow"></div>
+    <div class="platter">
+      <img src="assets/vinyl-disc.jpg" alt="olee vinyl record">
+    </div>
+    <div class="tonearm">
+      <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid meet">
+        <circle cx="176" cy="30" r="14" fill="#0a0a0a" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+        <line x1="176" y1="30" x2="40" y2="250" stroke="#e8e8e8" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="34" cy="258" rx="20" ry="12" fill="#0a0a0a" stroke="rgba(255,255,255,0.35)" stroke-width="2" transform="rotate(-35 34 258)"/>
+      </svg>
+    </div>
+  </div>
+  <div class="now-playing" id="nowPlaying">
+    <span class="dot"></span>
+    <span id="nowPlayingText">Spinning · Birds Jungle</span>
+    <span class="eq"><span></span><span></span><span></span><span></span></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="siteNav">
+  <div class="nav-logo">olee <span>· EPK</span></div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="#bio" data-nav>Bio</a>
+    <a href="#wins" data-nav>Wins</a>
+    <a href="#tracks" data-nav>Tracks</a>
+    <a href="#links" data-nav>Links</a>
+    <a href="#contact" data-nav>Contact</a>
+  </div>
+</nav>
+
+<!-- BIO -->
+<section id="bio">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Artist</div>
+    <h2 class="bio-head reveal d1">Atmospheric<br>Rhythm &amp; Bass<br><em>Berlin.</em></h2>
+
+    <p class="bio-text reveal d2">olee is a Berlin based producer, vocalist, and DJ shaping his own space within modern UKG, Drum &amp; Bass, and breakbeats.</p>
+    <p class="bio-text reveal d2">His sound pairs a warm, sun drenched atmosphere with deep, 3&nbsp;AM club energy. Moving seamlessly between high energy dancefloors and spacey, introspective moments, the tracks work just as well on loud club systems as they do on headphones late at night.</p>
+    <p class="bio-text reveal d2">Driven by hypnotic rhythms, dubby basslines, and heavily treated vocals, every release is 100% self produced, mixed, and mastered, bringing a fresh and effortless perspective to electronic bass music.</p>
+
+    <div class="info-grid reveal d3">
+      <div><span class="k">Based</span><span class="v">Berlin, Germany</span></div>
+      <div><span class="k">Latest</span><span class="v">Birds Jungle · June 2026</span></div>
+      <div><span class="k">Label</span><span class="v">Auset Records</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENT WINS -->
+<section id="wins">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Recent Wins</div>
+    <div class="wins-list reveal d1" style="margin-top:26px;">
+      <div class="win-item">
+        <div class="win-num">01</div>
+        <div class="win-body">
+          <div class="win-title">Live Performance &amp; DJ Support for Isis Salam — Studio 1111</div>
+          <div class="win-sub">Live DJ set, stage arrangement &amp; performance support</div>
+        </div>
+      </div>
+      <div class="win-item">
+        <div class="win-num">02</div>
+        <div class="win-body">
+          <div class="win-title">DJ Set at Anti Berlin — Wellness &amp; Sauna Gig</div>
+        </div>
+      </div>
+      <div class="win-item">
+        <div class="win-num">03</div>
+        <div class="win-body">
+          <div class="win-title">Latest Single Release — "Birds Jungle"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKS -->
+<section id="tracks">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Top Tracks</div>
+    <div class="tracks-layout" style="margin-top:22px;">
+      <div class="ep-card reveal d1">
+        <div class="ep-disc"><img src="assets/birds-jungle-cover-web.jpg" alt="Birds Jungle cover art"></div>
+        <div class="ep-caption">Birds Jungle · Out Now</div>
+        <div class="yt-embed" id="ytEmbed" style="display:none;">
+          <div class="yt-embed-inner"><iframe id="ytFrame" src="" title="Now playing" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="track-list" id="trackList">
+          <a class="track active" data-track="Birds Jungle" href="https://youtu.be/fyoL9PzvU2Y?is=XoLGJC6LlJ4Bsvs9" target="_blank" rel="noopener"><span class="track-num">01</span><span class="track-name">Birds Jungle</span><span class="track-icon">▶</span></a>
+          <a class="track" data-track="summer" href="https://youtu.be/DIUEMQMikyY?is=Gkiy4LTOY_6msWxL" target="_blank" rel="noopener"><span class="track-num">02</span><span class="track-name">summer</span><span class="track-icon">▶</span></a>
+          <a class="track" data-track="Hyperspace" href="https://youtu.be/Hw-Q7CqTtSI?is=3Y9I0JgTuJctusIS" target="_blank" rel="noopener"><span class="track-num">03</span><span class="track-name">Hyperspace</span><span class="track-icon">▶</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LINKS -->
+<section id="links">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Links</div>
+    <div class="link-stack reveal d1" style="margin-top:26px;">
+      <a class="link-row" href="https://linktr.ee/shoutoutolee" target="_blank" rel="noopener">
+        <div><div class="label">Linktree</div><div class="sub">linktr.ee/shoutoutolee</div></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-row" href="https://instagram.com/shoutoutolee" target="_blank" rel="noopener">
+        <div><div class="label">Instagram</div><div class="sub">@shoutoutolee</div></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-row" href="https://youtube.com/@shoutoutolee" target="_blank" rel="noopener">
+        <div><div class="label">YouTube</div><div class="sub">@shoutoutolee</div></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-row" href="https://soundcloud.com/shoutoutolee" target="_blank" rel="noopener">
+        <div><div class="label">SoundCloud</div><div class="sub">@shoutoutolee</div></div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Contact</div>
+    <div class="contact-row reveal d2" style="margin-top:26px;">
+      <a class="mail-btn" id="mailBtn" href="mailto:info@ausetrecords.com">info@ausetrecords.com<span>↗</span></a>
+      <span class="copy-hint" id="copyHint">click to copy · bookings &amp; enquiries</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-word">olee</div>
+    <div class="footer-cols">
+      <div class="footer-col"><div class="k">Label</div><div class="v"><a href="https://ausetrecords.com" target="_blank" rel="noopener">Auset Records — ausetrecords.com</a></div></div>
+      <div class="footer-col"><div class="k">EPK Link</div><div class="v"><em>— host this page, then drop the shareable URL here —</em></div></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 OLEE · AUSET RECORDS · BERLIN</span>
+    <span>Electronic Press Kit · Future Classics. Global Impact.</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll shadow + mobile toggle
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  });
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll-spy
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('[data-nav]');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => spy.observe(s));
+
+  // Reveal on scroll
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Turntable + track list interaction
+  const turntable = document.getElementById('turntable');
+  const turntableBand = document.getElementById('turntableBand');
+  const nowPlayingText = document.getElementById('nowPlayingText');
+  const tracks = document.querySelectorAll('.track');
+
+  function setPlaying(on, label) {
+    turntable.classList.toggle('is-playing', on);
+    turntableBand.classList.toggle('is-playing', on);
+    nowPlayingText.textContent = on ? 'Now spinning · ' + label : 'Spinning · Birds Jungle';
+  }
+
+  function getYouTubeId(url) {
+    const m = url.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  const ytEmbed = document.getElementById('ytEmbed');
+  const ytFrame = document.getElementById('ytFrame');
+
+  tracks.forEach(track => {
+    track.addEventListener('click', (e) => {
+      const alreadyActive = track.classList.contains('active');
+      if (alreadyActive) {
+        e.preventDefault();
+        tracks.forEach(t => t.classList.remove('active'));
+        setPlaying(false, '');
+        ytFrame.src = '';
+        ytEmbed.style.display = 'none';
+        return;
+      }
+      const videoId = getYouTubeId(track.href);
+      if (videoId) {
+        e.preventDefault();
+        tracks.forEach(t => t.classList.remove('active'));
+        track.classList.add('active');
+        setPlaying(true, track.dataset.track);
+        ytFrame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+        ytEmbed.style.display = 'block';
+        turntableBand.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      // If no video id is found, the link falls through to its href (opens on YouTube directly).
+    });
+  });
+  // Kick off with first track "playing" (visual state only — click Birds Jungle to hear it)
+  setPlaying(true, 'Birds Jungle');
+
+  // Copy email
+  const mailBtn = document.getElementById('mailBtn');
+  const copyHint = document.getElementById('copyHint');
+  mailBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    navigator.clipboard.writeText('info@ausetrecords.com').then(() => {
+      copyHint.textContent = 'copied to clipboard ✓';
+      copyHint.classList.add('copied');
+      setTimeout(() => {
+        copyHint.textContent = 'click to copy · bookings & enquiries';
+        copyHint.classList.remove('copied');
+      }, 1800);
+    }).catch(() => { window.location.href = 'mailto:info@ausetrecords.com'; });
+  });
+</script>
+
+</body>
+</html>
